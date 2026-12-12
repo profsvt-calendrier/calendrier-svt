@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de l'avent SVT</title>
+<meta name="claude:search" content="Calendrier de l'avent interactif pour enseignants de SVT, avec 17 cases à ouvrir du 18 décembre au 3 janvier, pendant les vacances de Noël. Chaque case propose un contenu court et drôle : blague, idée d'activité, anecdote scientifique, astuce de prof ou pause bien-être, selon l'envie choisie en un clic pour le lendemain. Un mode aperçu permet d'ouvrir toutes les cases à l'avance. Ambiance sapin vert, neige et baies de houx.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#11402f,#0a261c);--bg2:light-dark(#0c3325,#071c14);--snow:#fffaf2;--paper:light-dark(#fffaf2,#f3ece0);--ink:#1d2a24;--red:#e2343f;--gold:#f2c14e;--leaf:#2f7d57;--muted:#5b6b62}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--snow);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--bg2);position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+header h1{font-size:clamp(32px,5vw,52px)}
+header p{max-width:60ch;margin:12px 0 0;color:#d9eadf;font-size:17px}
+.flake{position:absolute;border-radius:50%;background:#fff;opacity:.5}
+header svg{width:100%;max-height:230px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:20px}
+.toggle{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:var(--snow);border-radius:999px;padding:8px 16px 8px 8px;min-height:44px;font:inherit;font-weight:800;cursor:pointer}
+.toggle i{width:40px;height:24px;border-radius:999px;background:#ffffff40;position:relative;transition:background .2s}
+.toggle i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.toggle[aria-pressed=true] i{background:var(--gold)}
+.toggle[aria-pressed=true] i::after{left:19px}
+.hint{font-size:14px;color:#cfe3d6}
+button:focus-visible,.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.moods{display:flex;flex-wrap:wrap;gap:8px}
+.mood{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mood svg{width:20px;height:20px}
+.mood[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+main h2{font-size:clamp(24px,3vw,32px)}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.lead p{margin:6px 0 0;color:#cfe3d6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.door{position:relative;aspect-ratio:1/1.08;border:0;border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;padding:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;box-shadow:0 6px 0 #0006;transition:transform .15s}
+.door:hover{transform:translateY(-3px)}
+.door b{font-family:Fredoka,sans-serif;font-size:clamp(34px,5vw,46px);line-height:1;color:var(--red)}
+.door small{font-size:13px;font-weight:800;color:var(--muted);line-height:1.25}
+.door svg{position:absolute;right:10px;top:10px;width:38%;height:auto;opacity:.9}
+.door::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;margin-left:-5px;background:var(--red);opacity:.85}
+.door.open{background:#e9f2ea}
+.door.open::after{display:none}
+.door.open b{color:var(--leaf)}
+.door.lock{cursor:not-allowed;filter:saturate(.4);opacity:.75}
+.door.draft small::after{content:" · à écrire";color:#a06a00}
+.door .tag{position:absolute;left:10px;top:10px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#cfe3d6;margin-top:18px}
+footer{background:var(--bg2);color:#cfe3d6;font-size:14px}
+footer p{margin:0;max-width:75ch}
+dialog{border:0;padding:0;border-radius:20px;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #0008}
+dialog::backdrop{background:#071c14cc}
+.dh{background:var(--red);color:#fff;padding:20px 24px;display:flex;gap:16px;align-items:center}
+.dh b{font-family:Fredoka,sans-serif;font-size:56px;line-height:1}
+.dh h3{font-size:clamp(22px,4vw,30px)}
+.dh span{font-size:14px;font-weight:800;opacity:.9}
+.db{padding:20px 24px 24px}
+.db .moods{margin-bottom:14px;color:var(--leaf)}
+.db .moods .mood{font-size:14px;min-height:40px;padding:6px 12px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#e9f2ea;color:var(--leaf);font-weight:800;font-size:14px;border-radius:999px;padding:4px 12px}
+.txt{font-size:17px;margin:12px 0 0}
+.txt p{margin:0 0 10px}
+.txt strong{color:#9b1d27}
+.next{margin-top:18px;background:var(--bg);color:var(--snow);border-radius:16px;padding:16px 18px}
+.next p{margin:0 0 10px;font-weight:800}
+.next em{display:block;font-weight:400;font-style:italic;color:#d9eadf;margin-bottom:12px}
+.next .ok{margin:10px 0 0;font-weight:600;color:var(--gold)}
+.close{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:24px;cursor:pointer}
+.soon{color:var(--muted)}
+@media(max-width:700px){header .wrap{grid-template-columns:1fr}header svg{max-height:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Le calendrier de l'avent des profs de SVT</h1>
+      <p>Une case par jour pendant les 17 jours des vacances, du samedi 18 décembre 2027 au lundi 3 janvier 2028, jour de la rentrée. Trois minutes de sciences, de rire ou de douceur, loin des copies. La première case est la même pour tous, puis chacun choisit en un clic ce qui lui ferait plaisir le lendemain.</p>
+      <div class="bar">
+        <button class="toggle" id="preview" aria-pressed="true"><i></i>Mode aperçu</button>
+        <span class="hint" id="hint">Toutes les cases sont ouvrables pour relecture.</span>
+      </div>
+    </div>
+    <svg viewBox="0 0 300 230" aria-hidden="true">
+      <ellipse cx="150" cy="218" rx="120" ry="10" fill="#071c14"/>
+      <rect x="138" y="185" width="24" height="32" rx="3" fill="#7a4b2a"/>
+      <path d="M150 20 L215 95 H185 L235 150 H195 L250 195 H50 L105 150 H65 L115 95 H85 Z" fill="#2f7d57"/>
+      <path d="M150 20 L215 95 H185 L235 150 H195 L250 195 H150 Z" fill="#256548"/>
+      <path d="M95 130 Q150 160 205 125" stroke="#fffaf2" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="M80 175 Q150 200 225 170" stroke="#fffaf2" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <g fill="#e2343f"><circle cx="120" cy="112" r="7"/><circle cx="182" cy="150" r="7"/><circle cx="105" cy="180" r="7"/><circle cx="200" cy="183" r="7"/></g>
+      <g fill="#f2c14e"><circle cx="160" cy="75" r="6"/><circle cx="135" cy="150" r="6"/><circle cx="160" cy="182" r="6"/></g>
+      <g transform="translate(150 18)"><circle r="16" fill="#f2c14e" opacity=".25"/><circle r="9" fill="#f2c14e"/><circle r="3.5" fill="#a06a00"/></g>
+      <text x="168" y="16" font-family="Nunito" font-size="12" font-weight="800" fill="#f2c14e">noyau</text>
+      <g fill="#fffaf2" opacity=".7"><circle cx="40" cy="40" r="3"/><circle cx="270" cy="60" r="2.5"/><circle cx="60" cy="110" r="2"/><circle cx="255" cy="130" r="3"/><circle cx="25" cy="170" r="2"/><circle cx="285" cy="190" r="2"/></g>
+    </svg>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="lead">
+      <div>
+        <h2>Vos 17 cases</h2>
+        <p>Prototype : la première case est commune à tous, les cases 2 à 4 sont écrites dans les cinq envies. Les autres montrent le thème prévu.</p>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="hint" style="margin:18px 0 0">Thèmes en réserve : le rouge-gorge, la cannelle, Noël sur un volcan, les marrons chauds, l'ADN guirlande, l'albédo de la neige, sucre de canne ou de betterave, le réseau secret de la forêt.</p>
+    <div class="legend">
+      <span>Ruban rouge : case fermée</span><span>Fond vert : déjà ouverte</span><span>Pastille jaune : envie choisie pour ce jour</span>
+    </div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Aucun compte, aucune installation : vos cases ouvertes et vos envies restent sur votre appareil.<span id="gcnote" hidden> Seul un compteur anonyme, sans cookie (GoatCounter), compte le nombre de cases ouvertes.</span> Hors mode aperçu, chaque case s'ouvre le jour venu, du 18 décembre 2027 au 3 janvier 2028.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+  <div class="dh" style="position:relative">
+    <b id="dnum">1</b>
+    <div><span id="dkick"></span><h3 id="dtitle"></h3></div>
+    <button class="close" id="dclose" aria-label="Fermer">×</button>
+  </div>
+  <div class="db">
+    <div class="moods" id="dtabs"></div>
+    <span class="badge" id="dbadge"></span>
+    <div class="txt" id="dtxt"></div>
+    <div class="next" id="dnext"></div>
+  </div>
+</dialog>
+
+<script>
+{
+// ===== Réglages =====
+// Mettez ici votre code GoatCounter entre les guillemets (ex. "calendrier-svt").
+// Laissez vide pour ne rien compter.
+const GOATCOUNTER="";
+// ====================
+const HEB=GOATCOUNTER!=="";
+if(HEB){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://"+GOATCOUNTER+".goatcounter.com/count";document.head.appendChild(g)}
+const MOODS=[
+ {id:"rire",short:"Rire",label:"Rire un bon coup",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 13.5q4.5 5 9 0"/><path d="M8.5 9.5h1M14.5 9.5h1"/></svg>'},
+ {id:"classe",short:"Classe",label:"Une idée pour ma classe",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>'},
+ {id:"anecdote",short:"Anecdote",label:"Une anecdote scientifique",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 20 20"/></svg>'},
+ {id:"astuce",short:"Astuce",label:"Une astuce de prof",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>'},
+ {id:"zen",short:"Bien-être",label:"Une pause bien-être",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 8 6 8 8 0 0 1 8-6c0 4-3 8-8 11z"/></svg>'}
+];
+const ICONS=[
+ '<svg viewBox="0 0 40 40"><path d="M20 3 32 20h-6l8 12H6l8-12H8z" fill="#2f7d57"/></svg>',
+ '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#cde6d5"/><circle cx="22" cy="18" r="6" fill="#2f7d57"/></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M6 22a14 10 0 0 1 28 0z" fill="#e2343f"/><rect x="16" y="22" width="8" height="12" rx="2" fill="#e9dcc6"/><circle cx="14" cy="16" r="2" fill="#fff"/><circle cx="24" cy="13" r="2" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 40 40" stroke="#5aa0c8" stroke-width="3" stroke-linecap="round"><path d="M20 4v32M6 12l28 16M6 28l28-16"/></svg>',
+ '<svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M12 4c16 8 0 24 16 32" stroke="#e2343f"/><path d="M28 4C12 12 28 28 12 36" stroke="#2f7d57"/></svg>',
+ '<svg viewBox="0 0 40 40"><path d="M4 34 14 14l6 8 6-12 10 24z" fill="#8a7b6b"/><path d="M14 14l3 6-3 2zM26 10l3 8-4 1z" fill="#fffaf2"/></svg>'
+];
+const DAYS=[
+{t:"Sapin ou épicéa ?",k:"Les conifères",tease:"Demain : une plante qui squatte les arbres et qu'on embrasse quand même.",common:`<p>Bienvenue dans votre calendrier des vacances ! Pendant 17 jours, une case par jour, trois minutes maximum. Promis, aucune copie à corriger.</p><p>Pour commencer, un classique de saison. Les cônes du sapin poussent <strong>dressés</strong> et se désagrègent sur l'arbre. Ceux de l'épicéa <strong>pendent</strong> et tombent entiers. La belle « pomme de sapin » ramassée en forêt est donc presque toujours un épicéa (ou un pin).</p><p>Et le point commun entre un sapin et un prof de SVT en décembre ? Tous les deux sont <strong>persistants</strong> : ils gardent leur feuillage tout l'hiver… et leur calme, même après trois conseils de classe.</p><p>À partir de demain, c'est vous qui choisissez le contenu de votre case, juste en dessous.</p>`},
+{t:"Le gui, ce colocataire",k:"Les plantes parasites",tease:"Demain : une plante qui pique en bas et pas en haut. Elle a tout compris.",v:{
+ rire:`<p>S'embrasser sous le gui, c'est romantique.</p><p>Jusqu'à ce qu'un élève lève la main : « Donc on s'embrasse sous un <strong>parasite</strong> planté par une <strong>fiente d'oiseau</strong> ? »</p><p>Oui. Joyeux Noël.</p>`,
+ classe:`<p><strong>Débat express : parasite ou pas ?</strong> (20 min, cycle 4)</p><p>Trois photos : le gui, la cuscute, le lierre. Les élèves classent et argumentent.</p><p>Le piège : le lierre n'est <strong>pas</strong> un parasite, il utilise l'arbre comme simple support. Le gui fait sa photosynthèse mais puise l'eau et les sels minéraux de son hôte. La cuscute, sans chlorophylle, prend tout.</p>`,
+ anecdote:`<p>Les baies du gui contiennent une substance très collante, la <strong>viscine</strong>. C'est elle qui a donné le mot « visqueux ».</p><p>L'oiseau qui mange les baies s'essuie le bec sur une branche, ou rejette des graines encore gluantes dans ses fientes. Elles restent collées à l'écorce et germent. Un semis aérien, livré par la poste ailée.</p>`,
+ astuce:`<p>Pour faire retenir <strong>hémiparasite</strong> :</p><p>« Le gui, c'est le colocataire qui paie ses courses (il fait sa photosynthèse) mais jamais l'eau chaude (il pompe l'eau et les sels minéraux de l'arbre). »</p><p>La cuscute, elle, c'est le coloc qui ne paie rien du tout : <strong>holoparasite</strong>. Succès garanti chez les lycéens.</p>`,
+ zen:`<p>Ce soir, sur le trajet du retour, <strong>levez les yeux</strong>.</p><p>En hiver, les boules de gui se voient enfin dans les arbres nus. Comptez-en trois.</p><p>On passe nos journées à regarder des copies et des écrans. Trente secondes le nez en l'air, ça change le cou… et la tête.</p>`}},
+{t:"Le houx a tout compris",k:"Reproduction et défenses des plantes",tease:"Demain : qui tire vraiment le traîneau ? L'enquête qui fâche.",v:{
+ rire:`<p>Le houx, c'est l'élève qui a compris le système :</p><p><strong>piquant en bas</strong>, là où passent les herbivores ; <strong>tout doux en haut</strong>, là où personne ne vient vérifier.</p><p>On a tous eu ce houx en classe. Certains l'ont même eu comme délégué.</p>`,
+ classe:`<p><strong>Mini-investigation « Piquants et hauteur »</strong> (une séance, cycle 4 ou lycée)</p><p>Ramassez des feuilles d'un même houx à différentes hauteurs. Les élèves comptent les piquants par feuille et tracent un graphique.</p><p>Résultat attendu : les feuilles du bas sont bien plus piquantes, celles du haut presque lisses. De quoi parler défense contre les herbivores, et même épigénétique au lycée.</p>`,
+ anecdote:`<p>Votre houx n'a jamais de boules rouges ? Il n'est pas paresseux : <strong>c'est un mâle</strong>.</p><p>Le houx est <strong>dioïque</strong> : il y a des pieds mâles et des pieds femelles. Seules les femelles portent des baies, et seulement si un mâle pousse dans le coin pour les polliniser (par l'intermédiaire des insectes).</p>`,
+ astuce:`<p>Le moyen mnémotechnique qui sauve :</p><p><strong>oikos</strong> veut dire « maison » en grec. Mono-ïque : une seule maison, fleurs mâles et femelles sur le même pied (le noisetier). Di-oïque : deux maisons, un pied mâle et un pied femelle (le houx, le kiwi).</p><p>Une branche de houx sur le bureau en décembre, et la notion est ancrée.</p>`,
+ zen:`<p>Le houx ne fabrique des piquants que là où on vient le brouter.</p><p>Pas besoin d'être piquant partout. Choisissez <strong>un seul endroit</strong> cette semaine où vous direz non (une réunion de trop, une correction le dimanche), et soyez doux avec vous-même partout ailleurs.</p>`}},
+{t:"Qui tire le traîneau ?",k:"Le renne et l'hiver",tease:"Demain : le jour le plus court de l'année. Après, ça ne peut que remonter.",v:{
+ rire:`<p>Mauvaise nouvelle pour le Père Noël : chez le renne, <strong>les mâles perdent leurs bois</strong> au début de l'hiver. Les femelles les gardent jusqu'au printemps.</p><p>Les rennes à bois qui tirent le traîneau le 24 décembre sont donc très probablement des femelles.</p><p>Le Père Noël, lui, tient les rênes. Comme d'habitude.</p>`,
+ classe:`<p><strong>Enquête « Qui tire le traîneau ? »</strong> (30 min, cycle 4)</p><p>Projetez une carte de Noël avec son attelage. Donnez aux élèves un document sur le cycle annuel des bois chez le renne, mâles et femelles.</p><p>Mission : prouver le sexe des rennes avec des arguments. Une accroche parfaite pour les caractères sexuels et l'argumentation scientifique, juste avant les vacances.</p>`,
+ anecdote:`<p>Les yeux du renne <strong>changent de couleur</strong> avec les saisons : dorés en été, bleu profond en hiver.</p><p>C'est le fond de l'œil (le tapis réfléchissant derrière la rétine) qui se modifie pour capter plus de lumière pendant la longue nuit polaire.</p><p>Le renne voit aussi les ultraviolets : le lichen et le pelage des loups ressortent en sombre sur la neige qui, elle, réfléchit les UV.</p>`,
+ astuce:`<p>Ouvrez un chapitre par une <strong>question absurde</strong> : « Le Père Noël a-t-il menti sur ses rennes ? »</p><p>Les élèves retiennent la question, donc la réponse, donc la notion. Ça marche aussi avec « Pourquoi on ne voit jamais de bébé pigeon ? » ou « Un poisson a-t-il soif ? ».</p><p>Gardez une liste de vos meilleures questions absurdes : elle vaut de l'or.</p>`,
+ zen:`<p>Le renne ajuste ses yeux à la nuit d'hiver. Faites pareil.</p><p>Ce soir, <strong>dix minutes sans écran</strong> avant de dormir, lumière tamisée. Vos yeux et votre horloge biologique (merci la mélatonine) vous diront merci.</p><p>Le renne, lui, n'a jamais corrigé de copies au lit.</p>`}},
+{t:"Le jour le plus court",k:"Solstice et saisons"},
+{t:"Le chocolat, merci les moucherons",k:"Pollinisation"},
+{t:"Les huîtres changent de sexe",k:"Reproduction des mollusques"},
+{t:"La clémentine dans le soulier",k:"Hybrides et sélection"},
+{t:"Le microbiote après le réveillon",k:"Digestion"},
+{t:"Pourquoi on frissonne",k:"Thermorégulation"},
+{t:"La glace est un minéral",k:"Roches et minéraux"},
+{t:"Les manchots font la tortue",k:"Comportements collectifs"},
+{t:"La grenouille qui gèle et revit",k:"Adaptations au froid"},
+{t:"Des levures dans les bulles",k:"Fermentation"},
+{t:"Dormir tout l'hiver",k:"Hibernation de la marmotte"},
+{t:"La craie, des milliards d'algues",k:"Roches sédimentaires"},
+{t:"Bonne rentrée !",k:"Le mot de la fin"}
+];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("svt27-"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("svt27-"+k,JSON.stringify(v))}catch(e){}}};
+const PREV_OK=!HEB||location.hash==="#apercu";
+const S={preview:PREV_OK&&store.get("preview",!HEB),opened:store.get("opened",[]),choice:store.get("choice",{}),def:store.get("def","rire")};
+const count=(path,title)=>{if(!HEB||S.preview)return;try{window.goatcounter.count({path,title,event:true})}catch(e){}};
+const save=()=>{store.set("preview",S.preview);store.set("opened",S.opened);store.set("choice",S.choice);store.set("def",S.def)};
+const $=id=>document.getElementById(id);
+const moodOf=id=>MOODS.find(m=>m.id===id)||MOODS[0];
+const today=new Date();
+const dateOf=d=>new Date(2027,11,17+d);
+const fmt=(d,o)=>dateOf(d).toLocaleDateString("fr-FR",o);
+const N=DAYS.length;
+const unlocked=d=>S.preview||today>=dateOf(d);
+const chips=(sel,attr)=>MOODS.map(m=>`<button class="mood" ${attr}="${m.id}" aria-pressed="${m.id===sel}">${m.icon}${m.label}</button>`).join("");
+
+function grid(){
+ $("grid").innerHTML=DAYS.map((x,i)=>{const d=i+1,c=S.choice[d];const cls=["door",S.opened.includes(d)?"open":"",unlocked(d)?"":"lock",x.v||x.common?"":"draft"].join(" ");
+  return `<button class="${cls}" data-d="${d}" aria-label="Case du ${fmt(d,{day:"numeric",month:"long"})}${unlocked(d)?"":", fermée"}">${c?`<span class="tag">${moodOf(c).short}</span>`:""}${ICONS[i%ICONS.length]}<b>${dateOf(d).getDate()}</b><small>${fmt(d,{weekday:"short",month:"short"})}<br>${S.opened.includes(d)||S.preview?x.t:"Patience…"}</small></button>`}).join("");
+ $("preview").setAttribute("aria-pressed",S.preview);
+ $("preview").hidden=!PREV_OK;$("hint").hidden=!PREV_OK;
+ $("hint").textContent=S.preview?"Toutes les cases sont ouvrables pour relecture.":"Les cases s'ouvrent le jour venu, du 18 décembre 2027 au 3 janvier 2028.";
+}
+let cur=1,shown="rire";
+function openDay(d,mood){
+ cur=d;const x=DAYS[d-1];shown=mood||S.choice[d]||S.def;
+ if(!S.opened.includes(d)){S.opened.push(d);save();count("case-"+d+(x.common?"":"-"+shown),"Case "+d+" ("+(x.common?"commune":moodOf(shown).short)+")")}
+ $("dnum").textContent=dateOf(d).getDate();$("dtitle").textContent=x.t;$("dkick").textContent=x.k+" · "+fmt(d,{weekday:"long",day:"numeric",month:"long"});
+ $("dtabs").innerHTML=S.preview&&x.v&&!x.common?chips(shown,"data-tab"):"";
+ $("dbadge").innerHTML=x.common?"Pour tout le monde":moodOf(shown).icon.replace("<svg",'<svg width="18" height="18"')+moodOf(shown).label;
+ $("dtxt").innerHTML=x.common?x.common:x.v?x.v[shown]:`<p class="soon">Cette case sera écrite après votre relecture du prototype. Thème prévu : <strong>${x.k.toLowerCase()}</strong>, dans les cinq envies.</p>`;
+ const n=d+1;
+ $("dnext").innerHTML=d<N?`<p>Pour la case de demain, j'ai envie de…</p>${x.tease?`<em>${x.tease}</em>`:""}<div class="moods">${chips(S.choice[n]||"","data-next")}</div><p class="ok" id="ok">${S.choice[n]?"C'est noté ! Demain : "+moodOf(S.choice[n]).label.toLowerCase()+".":""}</p>`:`<p>C'était la dernière case. Bonne rentrée, et merci pour tout ce que vous semez en classe.</p>`;
+ if(!$("dlg").open)$("dlg").showModal();
+ grid();
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="preview"){S.preview=!S.preview;save();grid();return}
+ if(b.id==="dclose"){$("dlg").close();return}
+ if(b.dataset.d){const d=+b.dataset.d;if(unlocked(d))openDay(d);else{b.querySelector("small").textContent="Patience, le "+fmt(d,{day:"numeric",month:"short"})+" 2027 !".replace("janv. 2027","janv. 2028")}return}
+ if(b.dataset.def){S.def=b.dataset.def;save();grid();return}
+ if(b.dataset.tab){openDay(cur,b.dataset.tab);return}
+ if(b.dataset.next){S.choice[cur+1]=b.dataset.next;save();count("envie-"+b.dataset.next,"Envie choisie : "+moodOf(b.dataset.next).short);openDay(cur,shown);return}
+});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+$("gcnote").hidden=!HEB;
+grid();
+}
+</script>
+</body>
+</html>
