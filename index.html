@@ -52,7 +52,7 @@ main h2{font-size:clamp(24px,3vw,32px)}
 .door.open b{color:var(--leaf)}
 .door.lock{cursor:not-allowed;filter:saturate(.4);opacity:.75}
 .door.draft small::after{content:" · à écrire";color:#a06a00}
-.door .tag{position:absolute;left:10px;top:10px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;z-index:1}
+.door .tag{position:absolute;right:8px;top:8px;box-shadow:0 1px 3px #0003;background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;z-index:1}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#cfe3d6;margin-top:18px}
 footer{background:var(--bg2);color:#cfe3d6;font-size:14px}
 footer p{margin:0;max-width:75ch}
@@ -192,7 +192,7 @@ const chips=(sel,attr)=>MOODS.map(m=>`<button class="mood" ${attr}="${m.id}" ari
 
 function grid(){
  $("grid").innerHTML=DAYS.map((x,i)=>{const d=i+1,c=S.choice[d];const cls=["door",S.opened.includes(d)?"open":"",unlocked(d)?"":"lock",x.v||x.common?"":"draft"].join(" ");
-  return `<button class="${cls}" data-d="${d}" aria-label="Case du ${fmt(d,{day:"numeric",month:"long"})}${unlocked(d)?"":", fermée"}">${c?`<span class="tag">${moodOf(c).short}</span>`:""}${ICONS[i%ICONS.length]}<b>${dateOf(d).getDate()}</b><small>${fmt(d,{weekday:"short",month:"short"})}<br>${S.opened.includes(d)||S.preview?x.t:"Patience…"}</small></button>`}).join("");
+  return `<button class="${cls}" data-d="${d}" aria-label="Case du ${fmt(d,{day:"numeric",month:"long"})}${unlocked(d)?"":", fermée"}">${c?`<span class="tag">${moodOf(c).short}</span>`:""}${ICONS[i%ICONS.length]}<b>${dateOf(d).getDate()}</b><small>${fmt(d,{weekday:"short"})} ${fmt(d,{month:"short"})}<br>${S.opened.includes(d)||S.preview?x.t:"Patience…"}</small></button>`}).join("");
  $("preview").setAttribute("aria-pressed",S.preview);
  $("preview").hidden=!PREV_OK;$("hint").hidden=!PREV_OK;
  $("hint").textContent=S.preview?"Toutes les cases sont ouvrables pour relecture.":"Les cases s'ouvrent le jour venu, du 19 décembre 2026 au 4 janvier 2027.";
